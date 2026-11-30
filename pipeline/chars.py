@@ -12,6 +12,7 @@ KINDS = {
     'rival': dict(shirt=(240, 120, 20), pants=(60, 50, 45), hat='cap', hatc=(240, 120, 20), cross=False, stubble=True),
     'boss':  dict(shirt=(90, 95, 110), pants=(70, 72, 85), hat=None, tie=(200, 30, 30), mustache=True, glasses=True),
     'driver': dict(shirt=(90, 160, 90), pants=(50, 50, 60), hat=None, hair=(70, 45, 25)),
+    'pz_hero': dict(shirt=(40, 110, 210), pants=(40, 45, 60), hat='cap', hatc=(220, 40, 30), cross=False),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
@@ -202,6 +203,14 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         tip = (h[0] + math.sin(a) * H * 0.12, h[1] + math.cos(a) * H * 0.12)
         _line(d, h, tip, int(lw * 0.8))
         d.ellipse([tip[0] - H * 0.025, tip[1] - H * 0.025, tip[0] + H * 0.025, tip[1] + H * 0.025], fill=(220, 20, 20), outline=INK, width=4)
+    if prop == 'wrench':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        tip = (h[0] + math.sin(a) * H * 0.13, h[1] + math.cos(a) * H * 0.13)
+        _line(d, h, tip, int(lw * 0.9))
+        r = H * 0.03
+        d.ellipse([tip[0] - r, tip[1] - r, tip[0] + r, tip[1] + r], fill=(170, 170, 175), outline=INK, width=4)
+        d.ellipse([tip[0] - r * 0.4, tip[1] - r * 0.4, tip[0] + r * 0.4, tip[1] + r * 0.4], fill=(0, 0, 0, 0))
     if prop == 'stopwatch':
         h = arm(shR, aR)
         r = H * 0.05
