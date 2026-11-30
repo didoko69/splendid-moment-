@@ -39,7 +39,9 @@ Format is modeled on Timeless moments (@Timeless_Momentz): animated "Why X is bu
 ## Publishing
 - Push code to `main`. Put the finished `video.mp4` and `thumbnail.jpg` at the root of the `media` branch (overwrite; keep that branch to one commit-per-episode, it only holds the latest files).
 - Raw URLs: https://raw.githubusercontent.com/didoko69/splendid-moment-/media/video.mp4 and .../media/thumbnail.jpg — confirm the video URL returns HTTP 200 and the right size before uploading.
-- Zapier YouTube "Upload Video" with connection_id 026a2672-413f-8a8e-810d-bf98c639c923 (this is Splendid moment — never use the other two YouTube connections, they are Daniel's other channels). privacy_status public, category_id 1, made_for_kids false, default_language en, notify_subscribers true. If no thumbnail in the response, run "Update Video Thumbnail".
+- Zapier YouTube "Upload Video" with connection_id 026a2672-413f-8a8e-810d-bf98c639c923 (this is Splendid moment — never use the other two YouTube connections, they are Daniel's other channels). privacy_status public, category_id 1, made_for_kids false, default_language en, notify_subscribers true.
+- Do NOT pass `thumbnail` to Upload Video: the channel's phone number isn't verified, so YouTube rejects custom thumbnails and Zapier reports an error EVEN THOUGH the video uploads (this happened on 001). Shorts don't show custom thumbnails anyway.
+- After any upload error, first list the channel's videos (YouTube API GET https://www.googleapis.com/youtube/v3/search?part=snippet&forMine=true&type=video&maxResults=5 with the Splendid moment connection) — if the video is there, it succeeded; do not upload again.
 - Before uploading, check the channel's latest videos so the same episode is never uploaded twice.
 - Append a line to `EPISODES.md`: `NNN | date | title | video URL`.
 - Email Daniel via Zapier Gmail (to didoko289@gmail.com): subject "✅ Splendid moment: <title>", body with the YouTube link.
