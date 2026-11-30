@@ -1,0 +1,46 @@
+# Splendid moment — daily Short runbook
+
+Channel: Splendid moment (@splendidmoment-u3i), YouTube channel id UCzEpLWTyiMqZyT0CNUapqiA.
+Owner: Daniel. He does no manual work: each run picks a topic, makes the video, uploads it, emails him.
+Format is modeled on Timeless moments (@Timeless_Momentz): animated "Why X is built like Y" Shorts.
+
+## Story formula (every script follows this)
+1. 0–3s hook: a man does something strange to a vehicle/object.
+2. Boss or rival mocks him with a dark/funny one-liner.
+3. Stakes: a race/contest, loser loses job or gets a funny punishment.
+4. Rival keeps mocking; our guy looks like he is losing.
+5. Mid-video line: "So why would anyone ...?"
+6. Twist condition (rain, traffic, landslide, night...) where the strange design wins. Explain the real reason in ONE plain sentence with an everyday comparison.
+7. Rival suffers a comic disaster. Video ends right there. No "subscribe" line.
+- 170–200 words, present tense, 55–70 s. Title: "Why <thing> <does strange thing>".
+- The real-world reason must be TRUE. Check it with a web search before writing.
+
+## Look and sound (match episode 001)
+- Real 3D scenes rendered with Blender (bpy, Cycles CPU, 20 samples, denoise) at 1080x1920 — `pipeline/lib3d.py` has props: ambulance, car, truck, buildings, trees, roads, clouds, sky, camera, text-on-surface (mirror=True for backwards).
+- Flat 2D cartoon characters on top (`pipeline/chars.py`: pill heads, stick limbs, expressions, poses, head-only busts).
+- Moving vehicles = sprites rendered once with transparent film (top-down 36 px/m, side 60 px/m), moved in 2D.
+- Captions: one word at a time, Archivo Black, white with black stroke, key words yellow, at y=1450.
+- Voice: Kokoro TTS voice am_michael, speed 1.13. Music + synthesized SFX from `pipeline/sfx.py`, music ducked under the voice.
+- Final file: 720x1280, crf 24, AAC 128k, under ~8 MB (Daniel needs small files).
+
+## How to make a new episode
+1. `bash setup.sh` (installs bpy, kokoro-onnx, downloads voice model from GitHub releases).
+2. Pick the next unused topic from `topics.md` (skip anything listed in `EPISODES.md`). Verify the real reason with a web search.
+3. Copy `episodes/001-ambulance-backwards/` to `episodes/NNN-<slug>/` and rewrite:
+   - `script.py`: SEGMENTS = [(scene_name, narration sentence), ...]
+   - `scenes.py`: Blender backgrounds + sprites for this story (reuse lib3d; add new props as needed).
+   - `comp.py`: one scene function per segment (zoom, characters, sprites, bubble text). Keep caption/zoom/projection helpers.
+   - `audio.py`: SFX timings.
+   Fix the absolute paths at the top of each file to the new episode folder.
+4. Run: `python3 tts.py` → `python3 scenes.py <all scene fns> sprites` (2 CPUs: ~1–2 min per background) → check stills with `python3 comp.py still <t> ...` and LOOK at them (characters visible, nothing cut off, vehicles in frame, mirror/text logic right) → `python3 audio.py` → `python3 comp.py render 0 1 2 ...` → concat with ffmpeg concat demuxer (`-c copy`), add `mix.wav`, scale to 720x1280.
+5. Make `thumbnail.jpg` (720x1280) from the most striking frame + 2-line question text.
+6. Write `episodes/NNN-<slug>/package.json`: {"title", "description", "tags"}. Description: 1–2 hook sentences + "#shorts #didyouknow #howthingswork" + 1–2 topic hashtags.
+
+## Publishing
+- Push code to `main`. Put the finished `video.mp4` and `thumbnail.jpg` at the root of the `media` branch (overwrite; keep that branch to one commit-per-episode, it only holds the latest files).
+- Raw URLs: https://raw.githubusercontent.com/didoko69/splendid-moment-/media/video.mp4 and .../media/thumbnail.jpg — confirm the video URL returns HTTP 200 and the right size before uploading.
+- Zapier YouTube "Upload Video" with connection_id 026a2672-413f-8a8e-810d-bf98c639c923 (this is Splendid moment — never use the other two YouTube connections, they are Daniel's other channels). privacy_status public, category_id 1, made_for_kids false, default_language en, notify_subscribers true. If no thumbnail in the response, run "Update Video Thumbnail".
+- Before uploading, check the channel's latest videos so the same episode is never uploaded twice.
+- Append a line to `EPISODES.md`: `NNN | date | title | video URL`.
+- Email Daniel via Zapier Gmail (to didoko289@gmail.com): subject "✅ Splendid moment: <title>", body with the YouTube link.
+- On failure: retry the upload at most once, then email subject "⚠️ Splendid moment upload failed" with the error.
