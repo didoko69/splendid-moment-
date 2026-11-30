@@ -1,3 +1,4 @@
 # Published episodes
 NNN | date | title | YouTube link
 001 | 2026-11-30 | Why AMBULANCE Is Written Backwards | https://youtube.com/shorts/zskQOGEw3ZA
+002 | 2026-11-30 | Why Side Mirrors Say Objects Are Closer Than They Appear | https://youtube.com/shorts/d376tGvQrfo
