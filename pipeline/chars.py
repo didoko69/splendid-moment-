@@ -216,6 +216,29 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         r = H * 0.05
         d.ellipse([h[0] - r, h[1] - r * 2, h[0] + r, h[1]], fill=(240, 240, 240), outline=INK, width=lw // 2)
         d.line([(h[0], h[1] - r), (h[0] + r * 0.6, h[1] - r * 1.5)], fill=INK, width=lw // 2)
+    if prop == 'drill':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        ux, uy = math.sin(a), math.cos(a)
+        px_, py_ = -uy, ux
+        b0 = (h[0] - ux * H * 0.02, h[1] - uy * H * 0.02)
+        b1 = (h[0] + ux * H * 0.11, h[1] + uy * H * 0.11)
+        bw = H * 0.035
+        poly = [(b0[0] + px_ * bw, b0[1] + py_ * bw), (b1[0] + px_ * bw, b1[1] + py_ * bw), (b1[0] - px_ * bw, b1[1] - py_ * bw), (b0[0] - px_ * bw, b0[1] - py_ * bw)]
+        d.polygon(poly, fill=(240, 190, 20), outline=INK, width=max(3, lw // 2))
+        _line(d, (h[0], h[1]), (h[0] - px_ * H * 0.07, h[1] - py_ * H * 0.07), int(lw * 1.1))
+        tip = (b1[0] + ux * H * 0.07, b1[1] + uy * H * 0.07)
+        d.line([b1, tip], fill=(150, 150, 155), width=max(3, lw // 2))
+    if prop == 'toothbrush':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        ux, uy = math.sin(a), math.cos(a)
+        tip = (h[0] + ux * H * 0.14, h[1] + uy * H * 0.14)
+        d.line([h, tip], fill=(60, 200, 230), width=int(lw * 0.8))
+        px_, py_ = -uy, ux
+        for k in range(5):
+            q = (tip[0] - ux * k * H * 0.008, tip[1] - uy * k * H * 0.008)
+            d.line([q, (q[0] + px_ * H * 0.03, q[1] + py_ * H * 0.03)], fill=(255, 255, 255), width=max(2, lw // 3))
     # head
     _head(d, cx, head_cy + bob, hw, hh, kind, expr, mouth_open, blink)
     im = im.resize((W // SS, H // SS), Image.LANCZOS)

@@ -311,3 +311,48 @@ def cloud(loc, s=1.0):
 def render(path):
     bpy.context.scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+def airplane(name, loc=(0, 0, 0), rotz=0.0, accent=(0.1, 0.3, 0.8), gear=True, zc=3.0, windows=True):
+    """Airliner, nose = local +X, ~32 m long. loc = ground point; fuselage axis at z=zc above loc."""
+    root = empty(name, loc, rotz)
+    white = mat('plane_white', (0.93, 0.93, 0.95), 0.3, 0.05)
+    acc = mat('plane_acc_%s' % name, accent, 0.35, 0.1)
+    grey = mat('plane_grey', (0.6, 0.62, 0.66), 0.35, 0.5)
+    dark = mat('dark', (0.08, 0.08, 0.09), 0.6)
+    win = mat('plane_win', (0.05, 0.07, 0.1), 0.1, 0.2)
+    r = 2.0
+    cyl(r, 24, (0, 0, zc), white, rot=(0, math.pi / 2, 0), parent=root, verts=48)
+    sphere(r, (12, 0, zc), white, parent=root, scale=(1.9, 1, 1))
+    bpy.ops.mesh.primitive_cone_add(radius1=r, radius2=0.45, depth=7, vertices=48, location=(-15.5, 0, zc + 0.6), rotation=(0, -math.pi / 2 + 0.17, 0))
+    o = bpy.context.active_object; o.data.materials.append(white); bpy.ops.object.shade_smooth(); o.parent = root
+    # belly stripe + cheat line
+    for s in (1, -1):
+        box((25, 0.1, 0.32), (-0.5, s * 1.985, zc - 0.25), acc, root)
+        box((25, 0.1, 0.12), (-0.5, s * 1.94, zc - 0.62), acc, root)
+        if windows:
+            x = -10.5
+            while x < 9.6:
+                box((0.36, 0.12, 0.5), (x, s * 1.95, zc + 0.42), win, root, bevel=0.12)
+                x += 0.95
+        # cockpit windows
+        for k, (dx, dy) in enumerate(((14.6, 0.75), (14.2, 1.35))):
+            box((0.6, 0.5, 0.42), (dx, s * dy, zc + 0.75), win, root, rot=(0, 0, s * (0.6 + 0.4 * k)), bevel=0.06)
+        # door
+        box((0.9, 0.08, 1.7), (11.0, s * 1.97, zc + 0.05), mat('door_line', (0.75, 0.76, 0.8), 0.4), root, bevel=0.1)
+        # wings
+        box((5.5, 13, 0.4), (-1.0 - 2.2, s * 8.2, zc - 1.1), white, root, rot=(s * 0.08, 0, s * 0.35), bevel=0.1)
+        # engines
+        cyl(0.95, 3.4, (1.0, s * 6.0, zc - 2.0), grey, rot=(0, math.pi / 2, 0), parent=root)
+        cyl(0.8, 0.1, (2.72, s * 6.0, zc - 2.0), dark, rot=(0, math.pi / 2, 0), parent=root)
+        box((2.0, 0.35, 0.9), (-0.2, s * 6.0, zc - 1.2), white, root)
+        # tailplanes
+        box((3.0, 5.2, 0.25), (-17.5, s * 2.8, zc + 0.9), white, root, rot=(0, 0, s * 0.4), bevel=0.05)
+    # fin
+    box((3.6, 0.35, 5.6), (-15.9, 0, zc + 3.4), acc, root, rot=(0, -0.62, 0), bevel=0.1)
+    box((5.5, 0.38, 1.2), (-15.0, 0, zc + 1.4), acc, root, bevel=0.1)
+    if gear:
+        for gx, gy in ((11.0, 0), (-1.5, 1.3), (-1.5, -1.3)):
+            box((0.25, 0.25, zc - 1.6), (gx, gy, (zc - 1.6) / 2 + 0.4), grey, root)
+            for s in (1, -1):
+                cyl(0.45, 0.35, (gx, gy + s * 0.3, 0.45), mat('tire', (0.03, 0.03, 0.03), 0.8), rot=(math.pi / 2, 0, 0), parent=root)
+    return root
