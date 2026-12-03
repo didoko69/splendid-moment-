@@ -4,3 +4,4 @@ NNN | date | title | YouTube link
 002 | 2026-11-30 | Why Side Mirrors Say Objects Are Closer Than They Appear | https://youtube.com/shorts/d376tGvQrfo
 003 | 2026-12-01 | Why Train Wheels Are Shaped Like Cones | https://youtube.com/shorts/EN9mhtXXNec
 004 | 2026-12-02 | Why Airplane Windows Have a Tiny Hole | https://youtube.com/shorts/0cYK0bHDDYw
+005 | 2026-12-03 | Why Planes Dim the Cabin Lights Before Landing | https://youtube.com/shorts/Z-QZkZMl3TI
