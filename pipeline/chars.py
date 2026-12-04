@@ -182,6 +182,8 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         aL, aR = -15, 160 + 20 * math.sin(phase * 12)
     elif pose == 'hips':
         aL, aR = -60, 60
+    elif pose == 'dig':
+        aL, aR = 20 + 15 * math.sin(phase * 8), 45 + 25 * math.sin(phase * 8)
     else:
         aL, aR = -15, 15
     for sh, ang in ((shL, aL), (shR, aR)):
@@ -229,6 +231,20 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         _line(d, (h[0], h[1]), (h[0] - px_ * H * 0.07, h[1] - py_ * H * 0.07), int(lw * 1.1))
         tip = (b1[0] + ux * H * 0.07, b1[1] + uy * H * 0.07)
         d.line([b1, tip], fill=(150, 150, 155), width=max(3, lw // 2))
+    if prop == 'shovel':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        ux, uy = math.sin(a), math.cos(a)
+        top = (h[0] - ux * H * 0.08, h[1] - uy * H * 0.08)
+        end = (h[0] + ux * H * 0.24, h[1] + uy * H * 0.24)
+        d.line([top, end], fill=(140, 95, 50), width=int(lw * 0.9))
+        px_, py_ = -uy, ux
+        bw, bl = H * 0.045, H * 0.1
+        tip = (end[0] + ux * bl, end[1] + uy * bl)
+        d.polygon([(end[0] + px_ * bw, end[1] + py_ * bw), (tip[0] + px_ * bw * 0.8, tip[1] + py_ * bw * 0.8),
+                   (tip[0] + ux * bw * 0.4, tip[1] + uy * bw * 0.4),
+                   (tip[0] - px_ * bw * 0.8, tip[1] - py_ * bw * 0.8), (end[0] - px_ * bw, end[1] - py_ * bw)],
+                  fill=(150, 155, 165), outline=INK, width=max(3, lw // 2))
     if prop == 'toothbrush':
         h = arm(shR, aR)
         a = math.radians(aR)
