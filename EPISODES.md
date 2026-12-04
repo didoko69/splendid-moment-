@@ -5,3 +5,4 @@ NNN | date | title | YouTube link
 003 | 2026-12-01 | Why Train Wheels Are Shaped Like Cones | https://youtube.com/shorts/EN9mhtXXNec
 004 | 2026-12-02 | Why Airplane Windows Have a Tiny Hole | https://youtube.com/shorts/0cYK0bHDDYw
 005 | 2026-12-03 | Why Planes Dim the Cabin Lights Before Landing | https://youtube.com/shorts/Z-QZkZMl3TI
+006 | 2026-12-04 | Why Train Tracks Sit on Stones | https://youtube.com/shorts/0qfjJ-oU8gA
