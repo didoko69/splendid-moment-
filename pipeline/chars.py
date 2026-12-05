@@ -199,12 +199,12 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
             _limb(d, elbow, hand, lw, SKIN, hr)
         else:
             _limb(d, sh, arm(sh, ang), lw, SKIN, hr)
-    if prop == 'brush':
+    if prop in ('brush', 'ybrush'):
         h = arm(shR, aR)
         a = math.radians(aR)
         tip = (h[0] + math.sin(a) * H * 0.12, h[1] + math.cos(a) * H * 0.12)
         _line(d, h, tip, int(lw * 0.8))
-        d.ellipse([tip[0] - H * 0.025, tip[1] - H * 0.025, tip[0] + H * 0.025, tip[1] + H * 0.025], fill=(220, 20, 20), outline=INK, width=4)
+        d.ellipse([tip[0] - H * 0.025, tip[1] - H * 0.025, tip[0] + H * 0.025, tip[1] + H * 0.025], fill=(220, 20, 20) if prop == 'brush' else (255, 200, 0), outline=INK, width=4)
     if prop == 'wrench':
         h = arm(shR, aR)
         a = math.radians(aR)
