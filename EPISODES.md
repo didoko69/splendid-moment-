@@ -7,3 +7,4 @@ NNN | date | title | YouTube link
 005 | 2026-12-03 | Why Planes Dim the Cabin Lights Before Landing | https://youtube.com/shorts/Z-QZkZMl3TI
 006 | 2026-12-04 | Why Train Tracks Sit on Stones | https://youtube.com/shorts/0qfjJ-oU8gA
 007 | 2026-12-05 | Why School Buses Are Yellow | https://youtube.com/shorts/DC9WHSyb_wA
+008 | 2026-12-06 | Why Stop Signs Have 8 Sides | https://youtube.com/shorts/39LKeSDLl2g
