@@ -13,6 +13,7 @@ KINDS = {
     'boss':  dict(shirt=(90, 95, 110), pants=(70, 72, 85), hat=None, tie=(200, 30, 30), mustache=True, glasses=True),
     'driver': dict(shirt=(90, 160, 90), pants=(50, 50, 60), hat=None, hair=(70, 45, 25)),
     'pz_hero': dict(shirt=(40, 110, 210), pants=(40, 45, 60), hat='cap', hatc=(220, 40, 30), cross=False),
+    'signer': dict(shirt=(250, 195, 30), pants=(40, 60, 110), hat='cap', hatc=(245, 245, 245), cross=False),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
@@ -245,6 +246,18 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
                    (tip[0] + ux * bw * 0.4, tip[1] + uy * bw * 0.4),
                    (tip[0] - px_ * bw * 0.8, tip[1] - py_ * bw * 0.8), (end[0] - px_ * bw, end[1] - py_ * bw)],
                   fill=(150, 155, 165), outline=INK, width=max(3, lw // 2))
+    if prop == 'saw':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        ux, uy = math.sin(a), math.cos(a)
+        px_, py_ = -uy, ux
+        _line(d, h, (h[0] - px_ * H * 0.04, h[1] - py_ * H * 0.04), int(lw * 1.2))
+        b0 = (h[0] + ux * H * 0.02, h[1] + uy * H * 0.02)
+        b1 = (h[0] + ux * H * 0.2, h[1] + uy * H * 0.2)
+        bw0, bw1 = H * 0.05, H * 0.025
+        d.polygon([(b0[0] + px_ * bw0, b0[1] + py_ * bw0), (b1[0] + px_ * bw1, b1[1] + py_ * bw1),
+                   (b1[0] - px_ * H * 0.005, b1[1] - py_ * H * 0.005), (b0[0] - px_ * H * 0.005, b0[1] - py_ * H * 0.005)],
+                  fill=(200, 205, 215), outline=INK, width=max(3, lw // 2))
     if prop == 'toothbrush':
         h = arm(shR, aR)
         a = math.radians(aR)
