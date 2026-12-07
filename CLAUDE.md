@@ -4,6 +4,17 @@ Channel: Splendid moment (@splendidmoment-u3i), YouTube channel id UCzEpLWTyiMqZ
 Owner: Daniel. He does no manual work: each run picks a topic, makes the video, uploads it, emails him.
 Format is modeled on Timeless moments (@Timeless_Momentz): animated "Why X is built like Y" Shorts.
 
+## Growth rules (added 2026-12-07 — read first, they override older rules below)
+Data after 8 Shorts: every Short stops at ~1.2–2k views (YouTube's first test pool), 58–75% viewed, ~2% likes, 0 comments, 0 shares, ~1 sub per 1,000 views.
+To break out of the test pool a Short needs MORE swipe-stops, MORE replays and SOME comments/shares:
+1. SHORTER: 38–50 s, 120–145 words. Cut setup, not the twist. Target 85%+ viewed (replays push it over 100%).
+2. FRAME 1 = THE MYSTERY: the very first frame shows the strange object close-up (the backwards word, the cone wheel, the hole) with the question as big on-screen text for the first 2 s ("WHY IS THIS WRITTEN BACKWARDS?"). Narration starts on frame 1. No establishing shot, no walking-in.
+3. LOOP: the last spoken line must lead straight back into the first line (e.g. ends "...and that's why he painted it..." → video restarts on "He painted it backwards."). No black end card, no fade-out.
+4. COMMENT BAIT (one line, not a sticker): right before the reveal the narrator says "Guess why — before he shows them." Description starts with a question people want to answer ("Did you know this? What other weird design should we explain?").
+5. TOPIC MIX: max 2 vehicle/transport topics in a row; alternate with everyday objects people touch daily (see the "everyday" block in topics.md). Pick the topic with the biggest "wait, really?" factor first.
+6. TITLE: keep "Why <thing> <strange thing>" but make the strange part concrete and visual, ≤ 50 chars; add a curiosity word when natural ("Why Ambulance Is Written Backwards (It's Genius)").
+Note each run in EPISODES.md with length and which rules were applied, so the weekly review can compare.
+
 ## Story formula (every script follows this)
 1. 0–3s hook: a man does something strange to a vehicle/object.
 2. Boss or rival mocks him with a dark/funny one-liner.
@@ -12,7 +23,7 @@ Format is modeled on Timeless moments (@Timeless_Momentz): animated "Why X is bu
 5. Mid-video line: "So why would anyone ...?"
 6. Twist condition (rain, traffic, landslide, night...) where the strange design wins. Explain the real reason in ONE plain sentence with an everyday comparison.
 7. Rival suffers a comic disaster. Video ends right there. No "subscribe" line.
-- 170–200 words, present tense, 55–70 s. Title: "Why <thing> <does strange thing>".
+- 120–145 words, present tense, 38–50 s (see Growth rules). Title: "Why <thing> <does strange thing>".
 - The real-world reason must be TRUE. Check it with a web search before writing.
 
 ## Look and sound (match episode 001)
