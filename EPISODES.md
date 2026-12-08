@@ -9,3 +9,4 @@ NNN | date | title | YouTube link
 007 | 2026-12-05 | Why School Buses Are Yellow | https://youtube.com/shorts/DC9WHSyb_wA
 008 | 2026-12-06 | Why Stop Signs Have 8 Sides | https://youtube.com/shorts/39LKeSDLl2g
 009 | 2026-12-07 | Why Highways Have Grooves on the Edge | https://youtube.com/shorts/2G9rvdzMI98
+010 | 2026-12-08 | Why Milk Trucks Have Walls Inside the Tank | https://youtube.com/shorts/w4L13Cu-xCQ
