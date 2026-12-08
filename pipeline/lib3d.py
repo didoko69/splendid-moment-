@@ -356,3 +356,47 @@ def airplane(name, loc=(0, 0, 0), rotz=0.0, accent=(0.1, 0.3, 0.8), gear=True, z
             for s in (1, -1):
                 cyl(0.45, 0.35, (gx, gy + s * 0.3, 0.45), mat('tire', (0.03, 0.03, 0.03), 0.8), rot=(math.pi / 2, 0, 0), parent=root)
     return root
+
+def tanker(name, loc=(0, 0, 0), rotz=0.0, cab=(0.15, 0.35, 0.75), label='MILK'):
+    """Milk tanker, front = local +X. Spans x -5.1..5.3 (~10.4 m). Tank: x -5.0..2.6, axis z=2.05, r=1.15."""
+    root = empty(name, loc, rotz)
+    paint = mat('cab_%s' % name, cab, 0.35)
+    steel = mat('tank_steel', (0.82, 0.84, 0.88), 0.22, 0.85)
+    dark = mat('dark', (0.08, 0.08, 0.09), 0.6)
+    # chassis
+    box((10.0, 1.6, 0.35), (0.1, 0, 0.75), dark, root)
+    # tank (cylinder along X) with rounded ends
+    cyl(1.15, 7.0, (-1.2, 0, 2.05), steel, rot=(0, math.pi / 2, 0), parent=root, verts=48)
+    for x in (-4.7, 2.3):
+        sphere(1.15, (x, 0, 2.05), steel, parent=root, scale=(0.3, 1, 1))
+    # bands + ladder + hatch
+    for x in (-3.6, -1.2, 1.2):
+        cyl(1.17, 0.12, (x, 0, 2.05), mat('band', (0.6, 0.62, 0.66), 0.3, 0.8), rot=(0, math.pi / 2, 0), parent=root, verts=48)
+    cyl(0.35, 0.25, (-1.2, 0, 3.25), mat('band', (0.6, 0.62, 0.66), 0.3, 0.8), parent=root)
+    # side label
+    for s in (1, -1):
+        text(label, (-1.2, s * 1.18, 2.1), (0, s, 0), 0.9, mat('lbl_%s' % name, cab, 0.4), root, font=FONT, extrude=0.02)
+    # cab
+    box((2.3, 2.4, 2.3), (4.0, 0, 1.85), paint, root, bevel=0.12)
+    box((0.9, 2.3, 1.0), (4.9, 0, 1.2), paint, root, bevel=0.15)
+    box((0.05, 2.0, 0.85), (5.17, 0, 2.45), glass(), root, rot=(0, -0.15, 0))
+    for s in (1, -1):
+        box((1.0, 0.04, 0.75), (4.3, s * 1.21, 2.45), glass(), root)
+        box((0.05, 0.35, 0.18), (5.36, s * 0.8, 1.2), mat('hl', (1, 1, 0.9), 0.2, emit=(1, 1, 0.85), estr=2), root)
+    box((0.3, 2.4, 0.35), (5.3, 0, 0.7), dark, root, bevel=0.05)
+    cyl(0.12, 1.4, (3.0, 0.95, 3.2), mat('chrome', (0.8, 0.8, 0.82), 0.2, 1.0), parent=root)
+    for x in (4.3, -2.6, -3.9):
+        for s in (1, -1):
+            wheel((x, s * 1.0, 0.52), root, r=0.52, w=0.36)
+    return root
+
+def pine(loc, h=5.0, snow=True):
+    trunk = cyl(0.2, h * 0.3, (loc[0], loc[1], h * 0.15), mat('trunk', (0.35, 0.22, 0.12), 0.8))
+    g = mat('pine', (0.08, 0.3, 0.14), 0.8)
+    sm = mat('snow', (0.95, 0.97, 1.0), 0.6)
+    for k, (z, r) in enumerate(((0.25, 0.42), (0.5, 0.32), (0.72, 0.22))):
+        bpy.ops.mesh.primitive_cone_add(radius1=r * h, radius2=0.0, depth=h * 0.38, location=(loc[0], loc[1], loc[2] + z * h + h * 0.15), vertices=16)
+        o = bpy.context.active_object; o.data.materials.append(g)
+        if snow:
+            bpy.ops.mesh.primitive_cone_add(radius1=r * h * 0.7, radius2=0.0, depth=h * 0.22, location=(loc[0], loc[1], loc[2] + z * h + h * 0.24), vertices=16)
+            o = bpy.context.active_object; o.data.materials.append(sm)

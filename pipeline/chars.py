@@ -15,6 +15,7 @@ KINDS = {
     'pz_hero': dict(shirt=(40, 110, 210), pants=(40, 45, 60), hat='cap', hatc=(220, 40, 30), cross=False),
     'signer': dict(shirt=(250, 195, 30), pants=(40, 60, 110), hat='cap', hatc=(245, 245, 245), cross=False),
     'roadie': dict(shirt=(170, 225, 40), pants=(40, 60, 110), hat='cap', hatc=(250, 210, 30), cross=False),
+    'welder': dict(shirt=(40, 80, 160), pants=(45, 45, 55), hat='cap', hatc=(90, 95, 105), cross=False),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
