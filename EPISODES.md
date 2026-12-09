@@ -10,3 +10,4 @@ NNN | date | title | YouTube link
 008 | 2026-12-06 | Why Stop Signs Have 8 Sides | https://youtube.com/shorts/39LKeSDLl2g
 009 | 2026-12-07 | Why Highways Have Grooves on the Edge | https://youtube.com/shorts/2G9rvdzMI98
 010 | 2026-12-08 | Why Milk Trucks Have Walls Inside the Tank | https://youtube.com/shorts/w4L13Cu-xCQ
+011 | 2026-12-09 | Why Padlocks Have a Tiny Hole (It's Genius) | https://youtube.com/shorts/VAH9sq2Yz3I | 44.4s, 143 words; growth rules 1-6 applied (hole close-up + question on frame 1, loop ending, 'Guess why' line, question-led description, everyday topic after 2 vehicles)
