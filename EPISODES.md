@@ -11,3 +11,4 @@ NNN | date | title | YouTube link
 009 | 2026-12-07 | Why Highways Have Grooves on the Edge | https://youtube.com/shorts/2G9rvdzMI98
 010 | 2026-12-08 | Why Milk Trucks Have Walls Inside the Tank | https://youtube.com/shorts/w4L13Cu-xCQ
 011 | 2026-12-09 | Why Padlocks Have a Tiny Hole (It's Genius) | https://youtube.com/shorts/VAH9sq2Yz3I | 44.4s, 143 words; growth rules 1-6 applied (hole close-up + question on frame 1, loop ending, 'Guess why' line, question-led description, everyday topic after 2 vehicles)
+012 | 2026-12-10 | Why Manhole Covers Are Round (It's Genius) | https://youtube.com/shorts/1c0jwsaM1X0 | 42.8s, 140 words; growth rules 1-6 applied (round cover close-up + 'WHY ARE THESE ROUND?' on frame 1, loop ending, 'Guess why' line, question-led description, street object after an everyday one; backlog line 'concrete highway grooves' skipped as too close to 009)
