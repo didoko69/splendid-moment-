@@ -16,6 +16,8 @@ KINDS = {
     'signer': dict(shirt=(250, 195, 30), pants=(40, 60, 110), hat='cap', hatc=(245, 245, 245), cross=False),
     'roadie': dict(shirt=(170, 225, 40), pants=(40, 60, 110), hat='cap', hatc=(250, 210, 30), cross=False),
     'welder': dict(shirt=(40, 80, 160), pants=(45, 45, 55), hat='cap', hatc=(90, 95, 105), cross=False),
+    'typist': dict(shirt=(60, 175, 160), pants=(40, 45, 60), hat=None, hair=(90, 55, 25)),
+    'clerk': dict(shirt=(235, 235, 240), pants=(50, 50, 60), hat=None, hair=(25, 25, 30), tie=(220, 50, 40), stubble=True),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
@@ -185,6 +187,8 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         aL, aR = -15, 160 + 20 * math.sin(phase * 12)
     elif pose == 'hips':
         aL, aR = -60, 60
+    elif pose == 'type':
+        aL, aR = -38 + 9 * math.sin(phase * 31), 38 + 9 * math.sin(phase * 29 + 1.3)
     elif pose == 'dig':
         aL, aR = 20 + 15 * math.sin(phase * 8), 45 + 25 * math.sin(phase * 8)
     else:
