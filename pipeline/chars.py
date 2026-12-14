@@ -18,6 +18,7 @@ KINDS = {
     'welder': dict(shirt=(40, 80, 160), pants=(45, 45, 55), hat='cap', hatc=(90, 95, 105), cross=False),
     'typist': dict(shirt=(60, 175, 160), pants=(40, 45, 60), hat=None, hair=(90, 55, 25)),
     'clerk': dict(shirt=(235, 235, 240), pants=(50, 50, 60), hat=None, hair=(25, 25, 30), tie=(220, 50, 40), stubble=True),
+    'captain': dict(shirt=(25, 45, 110), pants=(30, 35, 50), hat='cap', hatc=(250, 250, 250), cross=False),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
@@ -274,6 +275,16 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         for k in range(5):
             q = (tip[0] - ux * k * H * 0.008, tip[1] - uy * k * H * 0.008)
             d.line([q, (q[0] + px_ * H * 0.03, q[1] + py_ * H * 0.03)], fill=(255, 255, 255), width=max(2, lw // 3))
+    if prop == 'pan':
+        h = arm(shR, aR)
+        a = math.radians(aR)
+        ux, uy = math.sin(a), math.cos(a)
+        end = (h[0] + ux * H * 0.12, h[1] + uy * H * 0.12)
+        d.line([(h[0] - ux * H * 0.02, h[1] - uy * H * 0.02), end], fill=(40, 40, 45), width=int(lw * 1.0))
+        r = H * 0.075
+        pc = (end[0] + ux * r * 0.9, end[1] + uy * r * 0.9)
+        d.ellipse([pc[0] - r, pc[1] - r, pc[0] + r, pc[1] + r], fill=(55, 55, 60), outline=INK, width=max(3, lw // 2))
+        d.ellipse([pc[0] - r * 0.7, pc[1] - r * 0.7, pc[0] + r * 0.7, pc[1] + r * 0.7], fill=(90, 90, 98))
     # head
     _head(d, cx, head_cy + bob, hw, hh, kind, expr, mouth_open, blink)
     im = im.resize((W // SS, H // SS), Image.LANCZOS)
