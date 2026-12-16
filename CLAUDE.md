@@ -1,3 +1,5 @@
+# FORMAT CHANGED 2026-12-16: follow STICKMAN.md (stickman "X vs Y vs Z" Shorts). Everything below about "Why X" Shorts, Blender and the story formula is RETIRED except the Publishing/Zapier connection rules.
+
 # Splendid moment — daily Short runbook
 
 Channel: Splendid moment (@splendidmoment-u3i), YouTube channel id UCzEpLWTyiMqZyT0CNUapqiA.
