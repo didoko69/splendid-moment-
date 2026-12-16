@@ -19,6 +19,10 @@ KINDS = {
     'typist': dict(shirt=(60, 175, 160), pants=(40, 45, 60), hat=None, hair=(90, 55, 25)),
     'clerk': dict(shirt=(235, 235, 240), pants=(50, 50, 60), hat=None, hair=(25, 25, 30), tie=(220, 50, 40), stubble=True),
     'captain': dict(shirt=(25, 45, 110), pants=(30, 35, 50), hat='cap', hatc=(250, 250, 250), cross=False),
+    'tailor': dict(shirt=(245, 240, 225), pants=(40, 80, 160), hat=None, hair=(150, 90, 40), tape=True),
+    'tailor2': dict(shirt=(130, 60, 150), pants=(40, 80, 160), hat=None, hair=(25, 25, 30), mustache=True),
+    'sooty': dict(shirt=(50, 42, 48), pants=(38, 42, 52), hat=None, hair=(20, 18, 18), mustache=True, soot=True),
+    'mineboss': dict(shirt=(110, 75, 45), pants=(70, 60, 50), hat='bowler', hatc=(70, 45, 28), beard=True),
     'trucker': dict(shirt=(200, 50, 50), pants=(40, 60, 110), hat='cap', hatc=(40, 60, 140), beard=True),
 }
 
@@ -122,6 +126,20 @@ def _head(d, cx, cy, hw, hh, kind, expr, mouth_open, blink):
             d.rectangle([cx - s * 0.35, cy - hh * 0.98, cx + s * 0.35, cy - hh * 0.98 + s * 2.1], fill=(220, 30, 30))
             d.rectangle([cx - s, cy - hh * 0.98 + s * 0.7, cx + s, cy - hh * 0.98 + s * 1.4], fill=(220, 30, 30))
 
+    if k.get('soot'):   # blown-up look: smudges on a pale face + frazzled hair
+        for x, y, r in ((-0.55, 0.25, 0.2), (0.6, 0.45, 0.17), (0.5, -0.12, 0.12), (-0.2, 0.72, 0.13), (-0.62, -0.1, 0.1)):
+            d.ellipse([cx + x * hw - r * hw * 1.2, cy + y * hh - r * hw * 0.8, cx + x * hw + r * hw * 1.2, cy + y * hh + r * hw * 0.8], fill=(120, 114, 110, 255))
+        pts = []
+        for i in range(15):
+            a = math.pi + math.pi * i / 14
+            r = 1.42 if i % 2 else 1.0
+            pts.append((cx + math.cos(a) * hw * 1.05 * r, cy - hh * 0.5 + math.sin(a) * hh * 0.55 * r))
+        d.polygon(pts, fill=(25, 22, 22, 255), outline=INK)
+    if k.get('hat') == 'bowler':
+        c = (*k['hatc'], 255)
+        d.chord([cx - hw * 0.85, cy - hh * 1.12, cx + hw * 0.85, cy - hh * 0.2], 180, 360, fill=c, outline=INK, width=lw)
+        d.rounded_rectangle([cx - hw * 1.4, cy - hh * 0.74, cx + hw * 1.4, cy - hh * 0.58], radius=hw * 0.08, fill=c, outline=INK, width=lw)
+
 def draw(kind='hero', expr='happy', pose='stand', mouth_open=0.0, blink=False, phase=0.0, height=700, flip=False, prop=None):
     """Return RGBA image; anchor = bottom center (feet)."""
     return _draw(kind, expr, pose, round(mouth_open), blink, round(phase, 2), height, flip, prop)
@@ -149,6 +167,9 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
     for s in (-1, 1):
         a = (cx + s * H * 0.06, hip)
         b = (cx + s * H * 0.09, foot - H * 0.02)
+        if pose == 'run':
+            q = phase * 13 + (0 if s > 0 else math.pi)
+            b = (cx + math.sin(q) * H * 0.16, foot - H * 0.02 - max(0, math.cos(q)) * H * 0.09)
         _line(d, a, b, lw)
         d.ellipse([b[0] - H * 0.055 + s * H * 0.02, b[1] - H * 0.02, b[0] + H * 0.055 + s * H * 0.02, b[1] + H * 0.025], fill=INK)
     # torso
@@ -159,6 +180,10 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
     d.rounded_rectangle([cx - tw * 0.95, hip - H * 0.04, cx + tw * 0.95, hip + H * 0.05], radius=H * 0.02, fill=pc, outline=INK, width=lw)
     if k.get('tie'):
         d.polygon([(cx - H * 0.02, sh_y + 2), (cx + H * 0.02, sh_y + 2), (cx + H * 0.03, sh_y + H * 0.2), (cx, sh_y + H * 0.24), (cx - H * 0.03, sh_y + H * 0.2)], fill=(*k['tie'], 255), outline=INK)
+    if k.get('tape'):
+        for s in (-1, 1):
+            d.line([(cx + s * H * 0.07, sh_y + 4), (cx + s * H * 0.08, sh_y + H * 0.22)], fill=INK, width=int(H * 0.036))
+            d.line([(cx + s * H * 0.07, sh_y + 4), (cx + s * H * 0.08, sh_y + H * 0.215)], fill=(255, 205, 40), width=int(H * 0.024))
     if k.get('cross'):
         s = H * 0.025
         x0, y0 = cx + tw * 0.45, sh_y + H * 0.07
@@ -190,6 +215,8 @@ def _draw(kind, expr, pose, mouth_open, blink, phase, height, flip, prop):
         aL, aR = -60, 60
     elif pose == 'type':
         aL, aR = -38 + 9 * math.sin(phase * 31), 38 + 9 * math.sin(phase * 29 + 1.3)
+    elif pose == 'run':
+        aL, aR = 50 * math.sin(phase * 13), -50 * math.sin(phase * 13)
     elif pose == 'dig':
         aL, aR = 20 + 15 * math.sin(phase * 8), 45 + 25 * math.sin(phase * 8)
     else:
