@@ -2,7 +2,7 @@
 Motivation vs Habit vs Obsession | 365 days on one bar (pull-ups)  <- s001 done
 Comfort vs Effort vs Obsession | climbing one mountain (meters climbed)
 Excuses vs Effort vs Sacrifice | pushing a boulder uphill (meters pushed) <- s003 done
-Wish vs Plan vs Execute | swimming across an ocean (km swum)
+Wish vs Plan vs Execute | swimming across an ocean (km swum) <- s004 done
 Quit vs Try vs Never Stop | running every day in the rain (km run)
 Fear vs Courage vs Fearless | walking a tightrope over a canyon (steps)
 Talent vs Practice vs Discipline | climbing endless stairs (steps climbed)
