@@ -1,4 +1,5 @@
 # Topic backlog (use top-down, skip anything already in EPISODES.md)
+# RETIRED with the "Why X" format (2026-12-16). Live topic order is STICKMAN_TOPICS.md (re-ordered 2026-12-20).
 Verify each real reason with a web search before scripting.
 
 - Why side mirrors say "objects are closer than they appear" (convex mirror = wider view, smaller image)

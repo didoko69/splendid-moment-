@@ -6,6 +6,13 @@ Channel: Splendid moment (@splendidmoment-u3i), YouTube channel id UCzEpLWTyiMqZ
 Owner: Daniel. He does no manual work: each run picks a topic, makes the video, uploads it, emails him.
 Format is modeled on Timeless moments (@Timeless_Momentz): animated "Why X is built like Y" Shorts.
 
+## Growth rules — STICKMAN format (added 2026-12-20 weekly review — these apply to every stickman Short and override the STICKMAN.md timings)
+Data after 3 measured stickman Shorts: ~0.9–1.2k views each (same test-pool ceiling as the "Why" Shorts), but only 49–57% viewed (avg 21–24 s of 44 s) vs 65–89% for the 45 s "Why" Shorts. Viewers leave around the DAY 30 → DAY 100 part, before the payoff. Comments are the format's strength (6 comments on 3 stickman Shorts vs 6 on 16 "Why" Shorts) — keep the "WHICH ONE ARE YOU?" ending.
+S1. SHORTER, FASTER: total 30–32 s. SEG = DAY 1 0–7 s (character 1 visibly quits by ~5 s), cards 1.0 s each, DAY 30 6.5 s, DAY 100 6.5 s, DAY 365 7.5 s with the "WHICH ONE / ARE YOU?" question in its last 3 s. Pass the new card times to music.py. Target 75%+ viewed.
+S2. FRAME 1 = THE QUESTION: no standing start. On frame 1 all three are already mid-motion, counters already above 0, and a big centre text "WHO QUITS FIRST?" (white, FIRST in red) holds for the first 2 s, then fades. It is the same curiosity hook that lifted the "Why" Shorts and invites a guess in the comments.
+S3. RELATABLE ACTIONS FIRST: the bar (pull-ups) Short got the best likes (22.6/1,000) and subs (2/1,000); the fantasy sets did worse (boulder 6.4 likes/1,000). Take topics from the re-ordered STICKMAN_TOPICS.md, which now puts everyday gym/body actions (push-ups, running, stairs, jump rope) first; at most 1 fantasy set (ocean, boulder, gold, canyon) every 3 days.
+Log each stickman run in stickman/EPISODES.md with length, card times and which of S1–S3 were applied.
+
 ## Growth rules (added 2026-12-07 — read first, they override older rules below)
 Data after 8 Shorts: every Short stops at ~1.2–2k views (YouTube's first test pool), 58–75% viewed, ~2% likes, 0 comments, 0 shares, ~1 sub per 1,000 views.
 To break out of the test pool a Short needs MORE swipe-stops, MORE replays and SOME comments/shares:

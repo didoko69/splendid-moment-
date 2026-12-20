@@ -4,6 +4,7 @@ Daniel switched the channel to this format on 2026-12-16. The old "Why X" format
 First Short: s001 "Motivation vs Habit vs Obsession: 365 Days on One Bar" (stickman/render.py is its working code).
 
 ## The format (never break these)
+**2026-12-20 weekly review: CLAUDE.md "Growth rules — STICKMAN format" S1–S3 override the timings, opening and topic order below (30–32 s, "WHO QUITS FIRST?" on frame 1, relatable actions first).**
 1. LOOK: near-black background, soft vignette, slow dust specks. White stickmen, thick round lines (~14 px design), round heads. ONE simple set for the action (bar, slope, water line, road, stairs...), lit by 2-3 warm spotlights from below. Nothing else on screen.
 2. CAST: exactly three stickmen, one per word, three lanes. The third (extreme) one has a red glow (blurred red copy behind the white lines) that grows over time.
 3. COUNTER HUD at top: big "DAY N" title, a small unit line (e.g. "TOTAL PULL-UPS", "METERS CLIMBED", "KM SWUM"), three columns with the word and a number counting up in real time. Third label red. A quitter's counter freezes and turns grey.
