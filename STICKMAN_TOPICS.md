@@ -4,7 +4,7 @@ Motivation vs Habit vs Obsession | 365 days on one bar (pull-ups)  <- s001 done
 Comfort vs Effort vs Obsession | climbing one mountain (meters climbed) <- s002 done
 Excuses vs Effort vs Sacrifice | pushing a boulder uphill (meters pushed) <- s003 done
 Wish vs Plan vs Execute | swimming across an ocean (km swum) <- s004 done
-Follow vs Lead vs Dominate | push-ups (push-ups)
+Follow vs Lead vs Dominate | push-ups (push-ups) <- s005 done
 Quit vs Try vs Never Stop | running every day in the rain (km run)
 Talent vs Practice vs Discipline | climbing endless stairs (steps climbed)
 Doubt vs Belief vs Certainty | jumping rope (jumps)
