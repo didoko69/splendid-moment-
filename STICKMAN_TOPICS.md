@@ -5,8 +5,8 @@ Comfort vs Effort vs Obsession | climbing one mountain (meters climbed) <- s002 
 Excuses vs Effort vs Sacrifice | pushing a boulder uphill (meters pushed) <- s003 done
 Wish vs Plan vs Execute | swimming across an ocean (km swum) <- s004 done
 Follow vs Lead vs Dominate | push-ups (push-ups) <- s005 done
-Quit vs Try vs Never Stop | running every day in the rain (km run)
-Talent vs Practice vs Discipline | climbing endless stairs (steps climbed)
+Quit vs Try vs Never Stop | running every day in the rain (km run) <- s006 done
+Talent vs Practice vs Discipline | climbing endless stairs (steps climbed) <- s007 done
 Doubt vs Belief vs Certainty | jumping rope (jumps)
 Feelings vs Routine vs Identity | cycling up a road (km ridden)
 Fear vs Courage vs Fearless | walking a tightrope over a canyon (steps)
