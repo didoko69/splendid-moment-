@@ -7,7 +7,7 @@ Wish vs Plan vs Execute | swimming across an ocean (km swum) <- s004 done
 Follow vs Lead vs Dominate | push-ups (push-ups) <- s005 done
 Quit vs Try vs Never Stop | running every day in the rain (km run) <- s006 done
 Talent vs Practice vs Discipline | climbing endless stairs (steps climbed) <- s007 done
-Doubt vs Belief vs Certainty | jumping rope (jumps)
+Doubt vs Belief vs Certainty | jumping rope (jumps) <- s008 done
 Feelings vs Routine vs Identity | cycling up a road (km ridden)
 Fear vs Courage vs Fearless | walking a tightrope over a canyon (steps)
 Today vs Someday vs Never | climbing a rope (meters climbed)
