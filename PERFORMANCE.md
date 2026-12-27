@@ -31,3 +31,35 @@ The 3 changes (CLAUDE.md "Growth rules — STICKMAN format"):
 2. S2 Frame 1 = "WHO QUITS FIRST?" big text for 2 s, all three already moving, counters already running.
 3. S3 Relatable actions first: STICKMAN_TOPICS.md re-ordered (push-ups, running, stairs, jump rope next); max 1 fantasy set per 3 days.
 Next review: compare s005+ (S1–S3) against s001–s003 on % viewed, views and comments; check whether s004 ever got distributed.
+
+## 2026-12-27 weekly review
+Channel: 25,784 lifetime views (+3,341 since 12-20), 18 subscribers (+3), 26 videos. Analytics Dec 20–27 (lags ~2 days): 2,509 views, +1 / −0 subs, 29 likes, 1 comment, 0 shares, 540 watch minutes.
+Traffic (Nov 29–Dec 27): Shorts feed 24,197 (≈96%), YouTube search 552, other pages 149, subscribers 23, channel page 16.
+
+| Short | len | upload UTC | views | % viewed | avg s | likes/1k | subs/1k | comments | rules |
+|---|---|---|---|---|---|---|---|---|---|
+| s001 Bar (Motivation/Habit/Obsession) | 44 s | 22:54 | 1,014 | 49% | 21 | 21.7 | 2.0 | 2 | – |
+| s002 Mountain | 44 s | 20:20 | 1,170 | 57% | 25 | 16.2 | 0 | 1 | – |
+| s003 Boulder | 44 s | 20:21 | 987 | 56% | 24 | 6.1 | 0 | 3 | – |
+| s004 Ocean | 44 s | 20:20 | 1 | – | – | – | – | 0 | – |
+| s005 Push-ups | 32 s | 20:17 | 0 | – | – | – | – | 0 | S1–S3 |
+| s006 Running in rain | 32 s | 20:18 | 985 | 73% | 23 | 10.2 | 1.0 | 0 | S1–S3 |
+| s007 Endless stairs | 32 s | 20:18 | 1,184 | 81% | 25 | 11.8 | 0 | 0 | S1–S3 |
+| s008 Jump rope | 32 s | 20:19 | 310 | 67% | 21 | 12.9 | 0 | 1 | S1–S3 |
+| s009 Cycling (Feelings/Routine/Identity) | 32 s | 13:47 | 872 in ~22 h | n/a yet | – | 21.8 | – | 0 | S1–S3 |
+| s010 Tightrope | 32 s | 09:08 | 402 in ~3 h | n/a yet | – | 14.9 | – | 1 | S1–S3 |
+("Why" Shorts 001–016 unchanged at 1,018–2,090 views; 001 Ambulance still the channel best at 2,090.)
+
+What the data says:
+- S1 (31 s) worked: % viewed jumped from 49–57% (44 s) to 67–81%. s007 Stairs = best stickman retention (81%) and best stickman views (1,184).
+- Views did not move: every distributed Short still stops at ~1–1.2k (first test pool). 2 of the last 7 got no distribution at all (s004 1 view, s005 0 views) — same as "Why" 006 earlier. Both were normal public/processed uploads at ~20:20 UTC.
+- Upload time is the one new signal: the two Shorts that went out in daytime UTC (s009 13:47, s010 09:08 — both delayed by Zapier throttling) started much faster than the 20:20 ones (s008 has only 310 after 4 days). Small sample — treat as a test.
+- Comments fell after shortening (6 on s001–s003 → 2 on s005–s010): the "WHICH ONE ARE YOU?" ending is now only on screen ~3 s.
+- Likes follow the word set: habit/identity sets (s009 21.8/1k, s001 21.7/1k) ≈ 2x the generic grit sets (s003 6.1, s006 10.2, s007 11.8, s008 12.9).
+- Best: s007 Stairs (81% viewed, 1,184 views — relatable action + short). Best early start: s009 Cycling (21.8 likes/1k, daytime upload). Worst: s005 Push-ups (0 views, never distributed) and s004 Ocean (1 view).
+
+The 3 changes (CLAUDE.md "Growth rules — STICKMAN week 2"):
+1. S4 Upload in daytime UTC (09:00–15:00); moving the daily stickman scheduled task from 20:13 to ~13:47 UTC was blocked for automatic change — waiting on Daniel. Log upload time on every row.
+2. S5 One-tap comment prompt: numbers 1/2/3 over the three stickmen from frame 1, end on "WHICH ONE ARE YOU? COMMENT 1, 2 OR 3", description starts "Which one are you — 1, 2 or 3? 👇".
+3. S6 Habit/identity word sets first: STICKMAN_TOPICS.md re-ordered (Scroll/Read/Build, Sleep/Wake/5AM, Spender/Saver/Investor, Lazy/Busy/Focused next).
+Next review: compare daytime vs 20:20 uploads on first-48 h views; comments per Short after S5; likes/1k for the habit sets; check whether any 0-view uploads recur.
