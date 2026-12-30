@@ -13,7 +13,7 @@ Feelings vs Routine vs Identity | cycling up a road (km ridden) <- s009 done
 Fear vs Courage vs Fearless | walking a tightrope over a canyon (steps) <- s010 done
 Scroll vs Read vs Build | building a wall brick by brick (bricks laid) <- s011 rendered
 Sleep vs Wake vs 5AM | walking through snow to the horizon (km walked) <- s012 done
-Spender vs Saver vs Investor | stacking coins into a tower (coins stacked)
+Spender vs Saver vs Investor | stacking coins into a tower (coins stacked) <- s013 done
 Lazy vs Busy vs Focused | chopping a giant tree (swings)
 Today vs Someday vs Never | climbing a rope (meters climbed)
 Average vs Good vs Elite | rowing a boat across a lake (strokes)
