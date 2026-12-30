@@ -12,7 +12,7 @@ Doubt vs Belief vs Certainty | jumping rope (jumps) <- s008 done
 Feelings vs Routine vs Identity | cycling up a road (km ridden) <- s009 done
 Fear vs Courage vs Fearless | walking a tightrope over a canyon (steps) <- s010 done
 Scroll vs Read vs Build | building a wall brick by brick (bricks laid) <- s011 rendered
-Sleep vs Wake vs 5AM | walking through snow to the horizon (km walked) <- s012 rendered
+Sleep vs Wake vs 5AM | walking through snow to the horizon (km walked) <- s012 done
 Spender vs Saver vs Investor | stacking coins into a tower (coins stacked)
 Lazy vs Busy vs Focused | chopping a giant tree (swings)
 Today vs Someday vs Never | climbing a rope (meters climbed)
