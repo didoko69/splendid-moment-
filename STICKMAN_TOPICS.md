@@ -15,7 +15,7 @@ Scroll vs Read vs Build | building a wall brick by brick (bricks laid) <- s011 r
 Sleep vs Wake vs 5AM | walking through snow to the horizon (km walked) <- s012 done
 Spender vs Saver vs Investor | stacking coins into a tower (coins stacked) <- s013 done
 Lazy vs Busy vs Focused | chopping a giant tree (swings) <- s014 done
-Today vs Someday vs Never | climbing a rope (meters climbed)
+Today vs Someday vs Never | climbing a rope (meters climbed) <- s015 done (as Never vs Someday vs Today)
 Average vs Good vs Elite | rowing a boat across a lake (strokes)
 Talk vs Work vs Silence | hammering a nail into rock (hits)
 Wanting vs Trying vs Becoming | carrying stones up a hill (stones carried)
